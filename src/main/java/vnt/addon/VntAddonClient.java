@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.effect.MobEffects;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -25,6 +26,9 @@ public class VntAddonClient implements ClientModInitializer {
     public static final VntMacroManager    MACROS  = new VntMacroManager();
     public static final VntChatManager     CHAT    = new VntChatManager();
     public static final VntMinimapRenderer MINIMAP = new VntMinimapRenderer();
+
+    public static boolean inRenderFrame = false;
+    public static boolean inClientTick  = false;
 
     private static boolean prevGuiKey       = false;
     private static boolean prevClickKey     = false;
@@ -45,6 +49,14 @@ public class VntAddonClient implements ClientModInitializer {
 
     public static boolean isFullBrightActive() {
         return CONFIG != null && CONFIG.fullBright && VntRemoteSync.hasFullAccess();
+    }
+
+    public static boolean isAntiBlindActive() {
+        return CONFIG != null && CONFIG.antiBlind && VntRemoteSync.hasFullAccess();
+    }
+
+    public static boolean isAntiBlindRenderPassActive() {
+        return inRenderFrame && !inClientTick && isAntiBlindActive();
     }
 
     public static boolean isNoBreakParticlesActive() {
@@ -146,7 +158,9 @@ public class VntAddonClient implements ClientModInitializer {
         prevZoomInKey   = zoomInDown;
         prevZoomOutKey  = zoomOutDown;
 
-        if (fullAccess && CONFIG.autoSprint && client.player != null && curScreen == null && client.isWindowActive()) {
+        if (fullAccess && CONFIG.autoSprint && client.player != null
+                && !client.player.hasEffect(MobEffects.BLINDNESS)
+                && curScreen == null && client.isWindowActive()) {
             client.options.keySprint.setDown(true);
             wasForcingSprint = true;
         } else if (wasForcingSprint && client.options != null) {
@@ -195,6 +209,7 @@ public class VntAddonClient implements ClientModInitializer {
             }
             if (CONFIG.autoSprint)       addHudLine(font, "§fAutoSprint");
             if (CONFIG.fullBright)       addHudLine(font, "§fFullBright");
+            if (CONFIG.antiBlind)        addHudLine(font, "§fAntiBlind");
             if (CONFIG.splitChatEnabled) addHudLine(font, "§fМини-чаты §c" + CONFIG.chatWindows.size());
             if (CONFIG.autoMsgEnabled) {
                 addHudLine(font, "§fАвто-чат §c" + MACROS.formatCountdown(CONFIG));

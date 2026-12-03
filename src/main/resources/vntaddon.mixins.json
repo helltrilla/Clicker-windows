@@ -24,7 +24,8 @@
     "FontAccessor",
     "PreparedTextBuilderMixin",
     "AvatarRendererMixin",
-    "PlayerTabOverlayMixin"
+    "PlayerTabOverlayMixin",
+    "LivingEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

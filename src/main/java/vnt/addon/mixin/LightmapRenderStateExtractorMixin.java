@@ -18,11 +18,16 @@ public class LightmapRenderStateExtractorMixin {
     @Unique
     private boolean vnt$prevFullBright = false;
 
+    @Unique
+    private boolean vnt$prevAntiBlind = false;
+
     @Inject(method = "extract", at = @At("HEAD"))
     private void vnt$onExtractHead(LightmapRenderState state, float partialTick, CallbackInfo ci) {
-        boolean active = VntAddonClient.isFullBrightActive();
-        if (active != vnt$prevFullBright) {
-            vnt$prevFullBright = active;
+        boolean fb = VntAddonClient.isFullBrightActive();
+        boolean ab = VntAddonClient.isAntiBlindActive();
+        if (fb != vnt$prevFullBright || ab != vnt$prevAntiBlind) {
+            vnt$prevFullBright = fb;
+            vnt$prevAntiBlind = ab;
             this.needsUpdate = true;
         }
     }
@@ -31,6 +36,9 @@ public class LightmapRenderStateExtractorMixin {
     private void vnt$onExtractReturn(LightmapRenderState state, float partialTick, CallbackInfo ci) {
         if (VntAddonClient.isFullBrightActive()) {
             state.brightness = 16.0f;
+        }
+        if (VntAddonClient.isAntiBlindActive()) {
+            state.darknessEffectScale = 0.0f;
         }
     }
 }

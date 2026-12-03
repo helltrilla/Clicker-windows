@@ -485,58 +485,64 @@ public class VntScreen extends Screen {
 
     private void drawColumn3QolBoosts(GuiGraphicsExtractor gfx, VntConfig cfg, int x, int y, int w, int h, int mx, int my) {
         drawCardFrame(gfx, x, y, w, h, "ВИЗУАЛ & ПРОФИЛЬ");
-        int cy = y + 20;
+        int cy = y + 19;
 
         // Player Nick + Level Banner (matching Restricted Mode display)
         String curNick = resolveShownPlayerNick();
         int lvl = VntRemoteSync.getDetectedLevel();
-        VntUiTheme.fillRounded(gfx, x + 6, cy, w - 12, 15, 0xFF14101A);
-        VntUiTheme.drawRoundedOutline(gfx, x + 6, cy, w - 12, 15, 0xFF3D1925);
+        VntUiTheme.fillRounded(gfx, x + 6, cy, w - 12, 14, 0xFF14101A);
+        VntUiTheme.drawRoundedOutline(gfx, x + 6, cy, w - 12, 14, 0xFF3D1925);
         String fullProfile = "§f" + curNick + (lvl > 0 ? (" §8• §7Уровень: §e" + lvl) : "");
         if (this.font.width(fullProfile) > w - 20) {
             fullProfile = "§f" + trimTextStart(curNick, 74) + (lvl > 0 ? (" §8• §7Ур. §e" + lvl) : "");
         }
-        gfx.centeredText(this.font, fullProfile, x + w / 2, cy + 4, VntUiTheme.WHITE_PURE);
-        cy += 18;
+        gfx.centeredText(this.font, fullProfile, x + w / 2, cy + 3, VntUiTheme.WHITE_PURE);
+        cy += 16;
 
-        drawToggleRow(gfx, 50, x + 6, cy, w - 12, 14, "FullBright", cfg.fullBright, mx, my);
-        if (isRowHovered(x + 6, cy, w - 12, 14, mx, my)) {
+        drawToggleRow(gfx, 50, x + 6, cy, w - 12, 13, "FullBright", cfg.fullBright, mx, my);
+        if (isRowHovered(x + 6, cy, w - 12, 13, mx, my)) {
             hoverTooltip = "Яркое освещение в шахтах и ночью (Gamma)";
         }
-        cy += 16;
+        cy += 15;
 
-        drawToggleRow(gfx, 51, x + 6, cy, w - 12, 14, "AutoSprint", cfg.autoSprint, mx, my);
-        if (isRowHovered(x + 6, cy, w - 12, 14, mx, my)) {
+        drawToggleRow(gfx, 56, x + 6, cy, w - 12, 13, "Анти-слепота", cfg.antiBlind, mx, my);
+        if (isRowHovered(x + 6, cy, w - 12, 13, mx, my)) {
+            hoverTooltip = "Убирает чёрный туман от эффектов Слепоты и Тьмы";
+        }
+        cy += 15;
+
+        drawToggleRow(gfx, 51, x + 6, cy, w - 12, 13, "AutoSprint", cfg.autoSprint, mx, my);
+        if (isRowHovered(x + 6, cy, w - 12, 13, mx, my)) {
             hoverTooltip = "Автоматическое удержание клавиши бега";
         }
-        cy += 16;
+        cy += 15;
 
-        drawToggleRow(gfx, 52, x + 6, cy, w - 12, 14, "Без частиц блоков", cfg.noBreakParticles, mx, my);
-        if (isRowHovered(x + 6, cy, w - 12, 14, mx, my)) {
+        drawToggleRow(gfx, 52, x + 6, cy, w - 12, 13, "Без частиц блоков", cfg.noBreakParticles, mx, my);
+        if (isRowHovered(x + 6, cy, w - 12, 13, mx, my)) {
             hoverTooltip = "Убирает осколки при ломании блоков — повышает FPS";
         }
-        cy += 16;
+        cy += 15;
 
-        drawToggleRow(gfx, 53, x + 6, cy, w - 12, 14, "Низкий огонь", cfg.lowFire, mx, my);
-        if (isRowHovered(x + 6, cy, w - 12, 14, mx, my)) {
+        drawToggleRow(gfx, 53, x + 6, cy, w - 12, 13, "Низкий огонь", cfg.lowFire, mx, my);
+        if (isRowHovered(x + 6, cy, w - 12, 13, mx, my)) {
             hoverTooltip = "Low Fire — опускает пламя на экране в PvP";
         }
-        cy += 16;
+        cy += 15;
 
-        drawToggleRow(gfx, 54, x + 6, cy, w - 12, 14, "Без тряски экрана", cfg.noHurtCam, mx, my);
-        if (isRowHovered(x + 6, cy, w - 12, 14, mx, my)) {
+        drawToggleRow(gfx, 54, x + 6, cy, w - 12, 13, "Без тряски экрана", cfg.noHurtCam, mx, my);
+        if (isRowHovered(x + 6, cy, w - 12, 13, mx, my)) {
             hoverTooltip = "No HurtCam — отключает покачивание камеры при уроне";
         }
-        cy += 16;
+        cy += 15;
 
-        drawToggleRow(gfx, 55, x + 6, cy, w - 12, 14, "Склейка спама", cfg.chatStackDuplicates, mx, my);
-        if (isRowHovered(x + 6, cy, w - 12, 14, mx, my)) {
+        drawToggleRow(gfx, 55, x + 6, cy, w - 12, 13, "Склейка спама", cfg.chatStackDuplicates, mx, my);
+        if (isRowHovered(x + 6, cy, w - 12, 13, mx, my)) {
             hoverTooltip = "Объединяет повторяющиеся сообщения чата в [x2], [x3]";
         }
-        cy += 16;
+        cy += 15;
 
-        drawToggleRow(gfx, 18, x + 6, cy, w - 12, 14, "Оверлей HUD", cfg.showHud, mx, my);
-        cy += 17;
+        drawToggleRow(gfx, 18, x + 6, cy, w - 12, 13, "Оверлей HUD", cfg.showHud, mx, my);
+        cy += 15;
 
         gfx.horizontalLine(x + 6, x + w - 7, cy, 0xFF261922);
         cy += 3;
@@ -561,7 +567,7 @@ public class VntScreen extends Screen {
         if (hasDs) {
             drawMiniBtn(gfx, 147, x + w - 20, cy, 14, 14, "✕", mx, my);
         }
-        cy += 17;
+        cy += 16;
 
         drawMiniBtn(gfx, 143, x + 6, cy, w - 12, 14, "Сохранить контакты", mx, my);
     }
@@ -1789,6 +1795,7 @@ public class VntScreen extends Screen {
             }
 
             case 50 -> cfg.fullBright = !cfg.fullBright;
+            case 56 -> cfg.antiBlind = !cfg.antiBlind;
             case 51 -> cfg.autoSprint = !cfg.autoSprint;
             case 52 -> cfg.noBreakParticles = !cfg.noBreakParticles;
             case 53 -> cfg.lowFire = !cfg.lowFire;

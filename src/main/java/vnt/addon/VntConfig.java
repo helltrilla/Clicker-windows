@@ -169,6 +169,7 @@ public class VntConfig {
 
     // === 3. QoL Visual & Movement Boosts ===
     public boolean fullBright          = false; // 100% daylight in caves/mines without torches
+    public boolean antiBlind           = false; // Visual-only Blindness & Darkness fog removal
     public boolean autoSprint          = false; // Legit vanilla sprintKey auto-hold
     public boolean noBreakParticles    = false; // Disable block mining & break dust particles (huge FPS boost)
     public boolean lowFire             = false; // Lower fire overlay on screen in PvP
