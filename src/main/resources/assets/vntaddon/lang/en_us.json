@@ -1,0 +1,10 @@
+{
+  "key.category.vntaddon.controls": "VNT Addon",
+  "key.categories.vntaddon.controls": "VNT Addon",
+  "key.vntaddon.open_gui": "Open VNT Addon Menu",
+  "key.vntaddon.toggle_clicker": "AutoClicker (Toggle)",
+  "key.vntaddon.toggle_xray": "X-Ray Blocks (Toggle)",
+  "key.vntaddon.pick_xray": "X-Ray: Pick Target Block",
+  "key.vntaddon.minimap_zoom_out": "Minimap: Zoom Out (-)",
+  "key.vntaddon.minimap_zoom_in": "Minimap: Zoom In (+)"
+}

@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "vnt.addon.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "IconSetMixin",
+    "KeyMappingAccessor",
+    "OptionsMixin",
+    "MinecraftMixin",
+    "HudMixin",
+    "GameRendererMixin",
+    "ScreenEffectRendererMixin",
+    "LightmapRenderStateExtractorMixin",
+    "ClientLevelMixin",
+    "ChatComponentAccessor",
+    "ChatComponentMixin",
+    "MouseHandlerMixin",
+    "ScreenMixin",
+    "LogoRendererMixin",
+    "SplashRendererMixin",
+    "TitleScreenMixin",
+    "AbstractButtonMixin",
+    "FontAccessor",
+    "PreparedTextBuilderMixin",
+    "AvatarRendererMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

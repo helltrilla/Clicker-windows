@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "vntaddon",
+  "version": "${version}",
+  "name": "VNT Addon",
+  "description": "VNT Addon — Precision AutoClicker, X-Ray ESP, Minimap, Split Chat & QoL for Minecraft 26.2.",
+  "authors": [
+    "VNT Addon"
+  ],
+  "contact": {
+    "homepage": "https://github.com/helltrilla/addon",
+    "sources": "https://github.com/helltrilla/addon"
+  },
+  "license": "MIT",
+  "icon": "assets/vntaddon/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "vnt.addon.VntAddonClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "vntaddon.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": ">=26.2",
+    "java": ">=25"
+  }
+}
